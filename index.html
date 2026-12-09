@@ -193,7 +193,7 @@
                     <button id="themeToggleBtn" onclick="toggleBlackWhiteMode()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-white border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-all font-bengali" title="Black & White / Light Mode পরিবর্তন করুন">
                         <i id="themeIconSun" data-lucide="sun" class="w-4 h-4 hidden dark:inline text-amber-400"></i>
                         <i id="themeIconMoon" data-lucide="moon" class="w-4 h-4 inline dark:hidden text-zinc-800"></i>
-                        <span id="themeToggleLabel" class="hidden md:inline">B&W মোড</span>
+                        <span id="themeToggleLabel" class="hidden md:inline">Dark Mode</span>
                     </button>
 
                     <!-- Owner / Friend Profile & Cloud Sync Button -->
@@ -814,11 +814,11 @@
             if (state.theme === 'dark') {
                 htmlEl.classList.remove('light');
                 htmlEl.classList.add('dark');
-                document.getElementById('themeToggleLabel').innerText = 'লাইট মোড';
+                document.getElementById('themeToggleLabel').innerText = 'Light Mode';
             } else {
                 htmlEl.classList.remove('dark');
                 htmlEl.classList.add('light');
-                document.getElementById('themeToggleLabel').innerText = 'B&W মোড';
+                document.getElementById('themeToggleLabel').innerText = 'Dark Mode';
             }
             try {
                 localStorage.setItem(`${THEME_STORAGE_KEY}_${activeProfileId}`, state.theme);
@@ -1370,7 +1370,7 @@
             const nextTheme = state.theme === 'light' ? 'dark' : 'light';
             applyTheme(nextTheme);
             persistState(false, false);
-            showToast(nextTheme === 'dark' ? 'Black & White ডার্ক মোড চালু হয়েছে' : 'Daylight লাইট মোড চালু হয়েছে');
+            showToast(nextTheme === 'dark' ? 'Dark Mode On' : 'Light Mode On');
         };
 
         window.switchBoardMode = function(mode) {
